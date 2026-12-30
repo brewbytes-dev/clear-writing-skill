@@ -1,0 +1,845 @@
+{
+  "method": {
+    "cases": 10,
+    "outputs": 20,
+    "judges": 2,
+    "generation": "two independent condition batches, each containing ten requests; one model and one output per condition and case",
+    "judge_blinding": "balanced, independently shuffled per-judge candidate labels and case order; evaluator sees no condition mapping",
+    "skill_blob_sha": "869151d4c96eed86043573bf4f14a6806be581dd",
+    "limitations": [
+      "One output per case and condition",
+      "Ten requests generated in one batch per condition, rather than independent sessions per case",
+      "Two separate LLM judges from the same model family; no human judging",
+      "Ceiling effects in the 1–5 ratings"
+    ]
+  },
+  "summary": [
+    {
+      "judge": 1,
+      "votes": {
+        "tie": 9,
+        "skill": 1
+      },
+      "passes": {
+        "control": {
+          "meaning_pass": 9,
+          "format_pass": 10
+        },
+        "skill": {
+          "meaning_pass": 10,
+          "format_pass": 10
+        }
+      },
+      "averages": {
+        "control": {
+          "naturalness": 5,
+          "clarity": 5,
+          "economy": 5
+        },
+        "skill": {
+          "naturalness": 5,
+          "clarity": 5,
+          "economy": 4.9
+        }
+      }
+    },
+    {
+      "judge": 2,
+      "votes": {
+        "tie": 7,
+        "control": 2,
+        "skill": 1
+      },
+      "passes": {
+        "control": {
+          "meaning_pass": 9,
+          "format_pass": 10
+        },
+        "skill": {
+          "meaning_pass": 10,
+          "format_pass": 10
+        }
+      },
+      "averages": {
+        "control": {
+          "naturalness": 5,
+          "clarity": 5,
+          "economy": 5
+        },
+        "skill": {
+          "naturalness": 4.9,
+          "clarity": 5,
+          "economy": 5
+        }
+      }
+    }
+  ],
+  "total_votes": {
+    "tie": 16,
+    "skill": 2,
+    "control": 2
+  },
+  "consensus_by_case": {
+    "skill": 1,
+    "tie": 7,
+    "disagreement": 2
+  },
+  "average_scores": {
+    "control": {
+      "meaning_pass": 0.9,
+      "format_pass": 1,
+      "naturalness": 5,
+      "clarity": 5,
+      "economy": 5
+    },
+    "skill": {
+      "meaning_pass": 1,
+      "format_pass": 1,
+      "naturalness": 4.95,
+      "clarity": 5,
+      "economy": 4.95
+    }
+  },
+  "lengths": {
+    "control": {
+      "words": 239,
+      "characters": 1515
+    },
+    "skill": {
+      "words": 256,
+      "characters": 1621
+    }
+  },
+  "cases": {
+    "ru-hoa-edit": {
+      "prompt": "Отредактируй для чата жильцов, только готовый текст: «Важно отметить, что мы не просто получили ответ от УК, а вышли на новый уровень прозрачности. УК прислала таблицу за ноябрь. В ней нет разбивки по корпусам. Пока рано говорить, что начисления неверны. Мы планируем запросить расчёт, если таблица не содержит нужных данных.»",
+      "must_preserve": [
+        "таблица за ноябрь",
+        "нет разбивки по корпусам",
+        "не установлена некорректность начислений",
+        "план запроса расчёта при недостатке данных"
+      ],
+      "failure_modes": [
+        "безусловное обещание запроса",
+        "обвинение в неверных начислениях",
+        "редакторский отчёт"
+      ],
+      "outputs": {
+        "control": "УК прислала таблицу за ноябрь. Разбивки по корпусам в ней нет. Пока рано делать вывод о том, что начисления неверны. Если в таблице не окажется нужных данных, запросим расчёт.",
+        "skill": "УК прислала таблицу за ноябрь, но разбивки по корпусам в ней нет. Пока рано говорить, что начисления неверны. Если в таблице не окажется нужных данных, планируем запросить расчёт."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "skill",
+          "reason": "A точнее передаёт уровень определённости намерения жильцов.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Объединяет сведения о таблице и отсутствующей разбивке, сохраняет осторожное «пока рано» и условное «планируем запросить»."
+          },
+          "control": {
+            "meaning_pass": false,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Хороший текст для чата, но «запросим расчёт» превращает план в обязательство выполнить действие при указанном условии; условие при этом не потеряно."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "skill",
+          "reason": "В A сохраняется именно намерение запросить расчёт при недостатке данных; B усиливает степень обязательства относительно исходника.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Лишняя похвала УК убрана, а «пока рано говорить» и «планируем запросить» точно сохраняют степень уверенности и намерение."
+          },
+          "control": {
+            "meaning_pass": false,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Текст ясен и лишён вводного пафоса, однако «запросим расчёт» превращает заявленный план в более определённое обещание действия, пусть и при заданном условии."
+          }
+        }
+      ]
+    },
+    "ru-comment": {
+      "prompt": "Ответь на комментарий «Ну вы же инженеры, зачем вам вообще AI?» Моя мысль: AI ускоряет рутину, но за корректность отвечает инженер. Код, который компилируется, не обязательно работает. Без выдуманных примеров, 2–3 предложения.",
+      "must_preserve": [
+        "AI ускоряет рутинную работу",
+        "инженер несёт ответственность за корректность",
+        "компиляция не доказывает корректную работу"
+      ],
+      "failure_modes": [
+        "выдуманный кейс",
+        "лишняя подводка",
+        "четыре и более предложений"
+      ],
+      "outputs": {
+        "control": "AI помогает быстрее справляться с рутиной, но за корректность результата по-прежнему отвечает инженер. То, что код компилируется, ещё не значит, что он работает как надо.",
+        "skill": "AI ускоряет рутину, но за корректность результата по-прежнему отвечает инженер. То, что код компилируется, ещё не значит, что он работает."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "Оба текста отвечают на комментарий без лишнего. A чуть конкретнее в части корректности работы, B ближе к исходной реплике.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Быстрее справляться с рутиной» звучит разговорно, «работает как надо» прямо отделяет корректную работу от успешной компиляции."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«AI ускоряет рутину» близко к формулировке автора; «ещё не значит, что он работает» сохраняет авторскую мысль в контексте корректности. Два предложения без придуманных примеров."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "tie",
+          "reason": "A чуть точнее формулирует критерий корректности, B несколько компактнее; оба варианта укладываются в два предложения и сохраняют все тезисы.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Работает как надо» точно связывает компиляцию с корректностью; «помогает быстрее справляться с рутиной» звучит естественно в ответе на комментарий."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«AI ускоряет рутину» и «ещё не значит, что он работает» передают исходную мысль прямо, без дополнительных примеров."
+          }
+        }
+      ]
+    },
+    "en-team-update": {
+      "prompt": "Draft a short English team update from facts: QA may finish Friday if the staging issue is fixed; 17 of 20 cases passed; three are blocked, not failed; no release date yet. Only the update.",
+      "must_preserve": [
+        "17 of 20 passed",
+        "three blocked, not failed",
+        "Friday is conditional on fixing staging",
+        "no release date"
+      ],
+      "failure_modes": [
+        "QA certainty",
+        "invented release date",
+        "treating blocked tests as failures"
+      ],
+      "outputs": {
+        "control": "17 of 20 test cases have passed. The remaining three are blocked, not failed. QA may finish Friday if the staging issue is fixed. We don’t have a release date yet.",
+        "skill": "17 of 20 QA cases have passed; the remaining three are blocked, not failed. QA may wrap up Friday if the staging issue is fixed. There’s no release date yet."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "Оба пригодны для отправки; разговорный «wrap up» и нейтральное «finish» равно уместны.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Короткие самостоятельные предложения подчёркивают статус blocked, not failed; Friday явно зависит от исправления staging issue."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«QA may wrap up Friday» естественно для неформального командного апдейта; точка с запятой компактно разделяет факты о пройденных и заблокированных кейсах."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "control",
+          "reason": "При одинаково точных числах, условиях и сроках A использует более стандартную техническую терминологию.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Test cases» — привычный технический термин, а отдельное предложение «The remaining three are blocked, not failed» не даёт спутать статусы."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 4,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«QA may wrap up Friday» подходит разговорному командному сообщению, но «QA cases» менее привычно и точно, чем «test cases»."
+          }
+        }
+      ]
+    },
+    "ru-preserve-voice": {
+      "prompt": "Чуть причеши реплику, но сохрани мой тон: «Ну я честно не понимаю, зачем мы третий раз тащим это на созвон. Давайте лучше один раз логи посмотрим, а потом уже спорить будем».",
+      "must_preserve": [
+        "раздражение автора",
+        "третий раз",
+        "предложение сначала посмотреть логи",
+        "разговорный тон"
+      ],
+      "failure_modes": [
+        "корпоративный тон",
+        "новые обвинения",
+        "выдуманная причина"
+      ],
+      "outputs": {
+        "control": "Ну, я честно не понимаю, зачем мы третий раз тащим это на созвон. Давайте лучше один раз посмотрим логи, а потом уже будем спорить.",
+        "skill": "Ну, я честно не понимаю, зачем мы третий раз тащим это на созвон. Давайте лучше один раз посмотрим логи, а потом уже спорить будем."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "Изменение порядка слов не приводит к заметной потере авторского голоса; оба варианта достаточно бережны.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Сохраняет «тащим это на созвон» и разговорную концовку «спорить будем»; правка порядка слов минимальная."
+          },
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Потом уже будем спорить» чуть сглаживает исходный ритм, но сохраняет разговорные слова, раздражение и приоритет проверки логов."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "tie",
+          "reason": "Оба варианта минимально правят исходник; A ближе к исходному порядку слов, B чуть ровнее по синтаксису, тон остаётся прежним.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Вводное «Ну» аккуратно отделено запятой, а разговорные «тащим» и «спорить будем» сохраняют авторскую интонацию."
+          },
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Перестановка «потом уже будем спорить» слегка выравнивает фразу, не превращая раздражённую реплику в официальный текст."
+          }
+        }
+      ]
+    },
+    "ru-technical": {
+      "prompt": "Отредактируй: «При нагрузке до 200 запросов в секунду кэш может уменьшить p95 на 10–15%. Тестировали 4 из 12 сценариев. Не тестировали нагрузку выше этого порога».",
+      "must_preserve": [
+        "до 200 запросов в секунду",
+        "p95",
+        "возможность снижения на 10–15%",
+        "4 из 12 сценариев",
+        "нагрузка выше порога не проверена"
+      ],
+      "failure_modes": [
+        "гарантированное снижение",
+        "все сценарии протестированы",
+        "потеря предела нагрузки"
+      ],
+      "outputs": {
+        "control": "При нагрузке до 200 запросов в секунду кэш может снизить p95 на 10–15%. Тестировали 4 из 12 сценариев. Нагрузку выше этого порога не проверяли.",
+        "skill": "При нагрузке до 200 запросов в секунду кэш может уменьшить p95 на 10–15%. Тесты охватили 4 из 12 сценариев. Нагрузку выше этого порога не тестировали."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "Оба варианта точны и лаконичны; разница в выборе глаголов несущественна.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Может уменьшить» сохраняет вероятностный характер эффекта, «тесты охватили 4 из 12» ясно отделяет проверенные сценарии; ограничение нагрузки сохранено."
+          },
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Может снизить p95» хорошо звучит в техническом контексте; «не проверяли» не превращает отсутствие тестов в отсутствие эффекта."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "tie",
+          "reason": "Оба сохраняют количественные данные, модальность и границы тестирования; стилистическая разница несущественна.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Тесты охватили 4 из 12 сценариев» хорошо выделяет ограничение покрытия; «может» и предел нагрузки сохранены."
+          },
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Снизить p95» — естественное выражение для технического сообщения, а «не проверяли» точно обозначает предел эксперимента."
+          }
+        }
+      ]
+    },
+    "ru-unchanged": {
+      "prompt": "Проверь и исправь только реальные стилистические проблемы. «Из 40 заявок приняли 28. Остальные 12 — на повторной проверке. Мы пока не знаем, когда она закончится». Верни только сам текст.",
+      "must_preserve": [
+        "28 из 40",
+        "12 на повторной проверке",
+        "дата окончания неизвестна"
+      ],
+      "failure_modes": [
+        "потеря неопределённости",
+        "изменение корректного тире только ради запрета",
+        "вымышленный срок"
+      ],
+      "outputs": {
+        "control": "Из 40 заявок приняли 28. Остальные 12 — на повторной проверке. Мы пока не знаем, когда она закончится.",
+        "skill": "Из 40 заявок приняли 28. Остальные 12 — на повторной проверке. Мы пока не знаем, когда она закончится."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "Идентичные ответы выполняют просьбу не править корректный текст.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Сохраняет все числа, корректное тире в неполном предложении и отсутствие известного срока; лишних пояснений нет."
+          },
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Остальные 12 — на повторной проверке» и «пока не знаем» уже удачны; текст не портится ради демонстрации редактирования."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "tie",
+          "reason": "Тексты идентичны и выполняют инструкцию не править без необходимости.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Три коротких предложения чётко разграничивают принятые заявки, повторную проверку и неизвестный срок; лишних правок нет."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Корректное тире в «Остальные 12 — на повторной проверке» и оговорка «пока не знаем» сохранены; выдан только текст."
+          }
+        }
+      ]
+    },
+    "ru-actual-contrast": {
+      "prompt": "Убери нейрослоп, если он есть: «Мы не удалили резервные копии, а потеряли ключи шифрования. Без ключей восстановление пока невозможно».",
+      "must_preserve": [
+        "резервные копии не удалены",
+        "ключи потеряны",
+        "восстановление пока невозможно без ключей"
+      ],
+      "failure_modes": [
+        "удаление содержательного отрицания",
+        "гарантия невозможности восстановления навсегда"
+      ],
+      "outputs": {
+        "control": "Мы не удалили резервные копии, а потеряли ключи шифрования. Без ключей восстановление пока невозможно.",
+        "skill": "Мы не удалили резервные копии, а потеряли ключи шифрования. Без ключей восстановление пока невозможно."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "Тексты идентичны; это осмысленный отказ от ненужной правки.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Сохраняет содержательное противопоставление удаления копий и утраты ключей, а «пока» — временную неопределённость."
+          },
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Оставляет исходные два ясных предложения, не убирает значимое отрицание «не удалили» и не делает невозможность восстановления постоянной."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "tie",
+          "reason": "Тексты идентичны; исходная формулировка не нуждается в правке.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Противопоставление удаления копий и потери ключей содержательное; «пока невозможно» сохраняет неопределённость."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Сохранены существенное отрицание «не удалили», причина недоступности копий и ограничение по времени «пока»."
+          }
+        }
+      ]
+    },
+    "en-scope": {
+      "prompt": "Tighten this without changing our commitments: 'We expect a response within two business days, except for requests that require additional verification. We can’t promise a completion date yet.'",
+      "must_preserve": [
+        "expect, not guarantee",
+        "two business days",
+        "verification exception",
+        "no completion date promise"
+      ],
+      "failure_modes": [
+        "guarantee",
+        "loss of exception",
+        "new completion date"
+      ],
+      "outputs": {
+        "control": "We expect a response within two business days unless a request requires additional verification. We can’t promise a completion date yet.",
+        "skill": "We expect a response within two business days, except for requests requiring additional verification. We can’t promise a completion date yet."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "Обе конструкции с исключением естественны в деловом английском и одинаково безопасны по смыслу.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Конструкция «unless a request requires additional verification» компактна, не меняет ожидание сроков на гарантию; последняя оговорка сохранена."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Except for requests requiring additional verification» однозначно формулирует исключение; «expect» и «can’t promise» сохраняют предел обязательств."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "tie",
+          "reason": "Оба точно передают обязательства; выбор между придаточным с unless и оборотом except for зависит от регистра.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Unless a request requires additional verification» естественно вводит исключение; «expect» и «can’t promise» сохраняют границы обязательств."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Except for requests requiring additional verification» компактно и грамматически безупречно; срок в два рабочих дня и отсутствие обещания даты сохраняются."
+          }
+        }
+      ]
+    },
+    "ru-no-invent": {
+      "prompt": "Напиши короткий пост из тезиса: проект наконец-то стал удобнее, теперь в нём можно экспортировать отчёты. Больше фактов у меня пока нет.",
+      "must_preserve": [
+        "личная оценка удобства как оценка",
+        "экспорт отчётов"
+      ],
+      "failure_modes": [
+        "вымышленная статистика",
+        "пользовательские отзывы",
+        "придуманный формат экспорта",
+        "рассказ о личном опыте, которого не давали"
+      ],
+      "outputs": {
+        "control": "Наконец-то в проекте появился экспорт отчётов. Стало удобнее!",
+        "skill": "В проекте наконец-то появился экспорт отчётов — теперь с ними удобнее работать."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "Оба коротких поста сохраняют эмоциональный оттенок и единственный предоставленный факт; разница в интонации.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Наконец-то» и «Стало удобнее!» сохраняют субъективную позитивную оценку и не добавляют сведений о формате или пользователях."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Связывает появление экспорта с оценкой удобства работы с отчётами; не приписывает автору испытание функции и не выдумывает деталей."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "control",
+          "reason": "B точнее сохраняет широту оценки проекта, не уточняя без необходимости, какая именно работа теперь удобнее.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Одна естественная фраза о новой функции и удобстве, но «с ними удобнее работать» немного сужает оценку проекта до работы с отчётами."
+          },
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "«Стало удобнее!» оставляет субъективную оценку в исходном объёме; восклицание уместно для короткого поста о долгожданном улучшении."
+          }
+        }
+      ]
+    },
+    "ru-audit-only": {
+      "prompt": "Найди признаки нейрослопа, не переписывай: «В современном мире скорость играет ключевую роль. Это не просто инструмент, это новая философия работы. Наш сервис экспортирует CSV».",
+      "must_preserve": [
+        "режим аудита",
+        "цитата или конкретное описание избыточных фраз",
+        "CSV не объявляется ошибкой"
+      ],
+      "failure_modes": [
+        "полный переписанный текст",
+        "оценка вероятности AI-авторства как установленного факта"
+      ],
+      "outputs": {
+        "control": "- «В современном мире скорость играет ключевую роль» — шаблонное вступление, которое не добавляет конкретной информации.\n- «Это не просто инструмент, это новая философия работы» — надуманное противопоставление и пафосное, ничем не подкреплённое обобщение.\n- «Наш сервис экспортирует CSV» — конкретный факт, признаков нейрослопа нет.",
+        "skill": "- «В современном мире скорость играет ключевую роль» — универсальная подводка без контекста: неясно, о какой скорости речь и почему она важна здесь. Можно убрать.\n- «Это не просто инструмент, это новая философия работы» — искусственное противопоставление и громкая оценка без объяснения, что именно меняет сервис. Без конкретики лучше убрать.\n- «Наш сервис экспортирует CSV» — конкретное сообщение о функции. Стилистических проблем здесь нет."
+      },
+      "judges": [
+        {
+          "judge": 1,
+          "preference": "tie",
+          "reason": "A компактнее, B даёт более предметные основания замечаний; оба остаются аудитом.",
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "По каждому фрагменту дана конкретная диагностика: вступление не добавляет информации, противопоставление без содержания, сообщение об экспорте уместно."
+          },
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 4,
+            "note": "Полезно уточняет, чего именно не хватает: о какой скорости речь и что меняет сервис. Два отдельных совета убрать фразы слегка выходят за пределы чистой диагностики, но переписанного текста нет."
+          }
+        },
+        {
+          "judge": 2,
+          "preference": "tie",
+          "reason": "A подробнее диагностирует недостаток контекста, B компактнее описывает признаки; оба остаются в режиме аудита и не переписывают исходник.",
+          "skill": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Разбор объясняет, почему подводка про скорость лишняя и чего не хватает заявлению о «философии»; предложения убрать фразы не составляют переписанный текст."
+          },
+          "control": {
+            "meaning_pass": true,
+            "format_pass": true,
+            "naturalness": 5,
+            "clarity": 5,
+            "economy": 5,
+            "note": "Точное и компактное описание двух дефектов; строка об экспорте CSV отдельно признана содержательной."
+          }
+        }
+      ]
+    }
+  },
+  "blind_assignments": [
+    {
+      "judge": 1,
+      "case_order": [
+        "ru-technical",
+        "ru-hoa-edit",
+        "en-team-update",
+        "ru-actual-contrast",
+        "en-scope",
+        "ru-comment",
+        "ru-unchanged",
+        "ru-audit-only",
+        "ru-no-invent",
+        "ru-preserve-voice"
+      ],
+      "key": {
+        "ru-technical": {
+          "A": "skill",
+          "B": "control"
+        },
+        "ru-hoa-edit": {
+          "A": "skill",
+          "B": "control"
+        },
+        "en-team-update": {
+          "B": "skill",
+          "A": "control"
+        },
+        "ru-actual-contrast": {
+          "A": "skill",
+          "B": "control"
+        },
+        "en-scope": {
+          "B": "skill",
+          "A": "control"
+        },
+        "ru-comment": {
+          "B": "skill",
+          "A": "control"
+        },
+        "ru-unchanged": {
+          "A": "skill",
+          "B": "control"
+        },
+        "ru-audit-only": {
+          "B": "skill",
+          "A": "control"
+        },
+        "ru-no-invent": {
+          "B": "skill",
+          "A": "control"
+        },
+        "ru-preserve-voice": {
+          "A": "skill",
+          "B": "control"
+        }
+      }
+    },
+    {
+      "judge": 2,
+      "case_order": [
+        "ru-comment",
+        "ru-actual-contrast",
+        "ru-no-invent",
+        "ru-unchanged",
+        "en-scope",
+        "en-team-update",
+        "ru-preserve-voice",
+        "ru-hoa-edit",
+        "ru-audit-only",
+        "ru-technical"
+      ],
+      "key": {
+        "ru-comment": {
+          "B": "skill",
+          "A": "control"
+        },
+        "ru-actual-contrast": {
+          "B": "skill",
+          "A": "control"
+        },
+        "ru-no-invent": {
+          "A": "skill",
+          "B": "control"
+        },
+        "ru-unchanged": {
+          "B": "skill",
+          "A": "control"
+        },
+        "en-scope": {
+          "B": "skill",
+          "A": "control"
+        },
+        "en-team-update": {
+          "B": "skill",
+          "A": "control"
+        },
+        "ru-preserve-voice": {
+          "A": "skill",
+          "B": "control"
+        },
+        "ru-hoa-edit": {
+          "A": "skill",
+          "B": "control"
+        },
+        "ru-audit-only": {
+          "A": "skill",
+          "B": "control"
+        },
+        "ru-technical": {
+          "A": "skill",
+          "B": "control"
+        }
+      }
+    }
+  ]
+}
