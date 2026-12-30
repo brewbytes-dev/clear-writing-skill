@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clear Writing"
+  short_description: "Ясный текст и редактура без нейрослопа"
+  default_prompt: "Используй $clear-writing для текста или редактуры без нейрослопа, сохрани смысл и голос автора."
